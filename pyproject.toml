@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "token-roi"
+version = "1.0.0"
+description = "消費トークン(円コスト)に対する利益率ROI・成果効率を計るCLI"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Suguru Sato" }]
+requires-python = ">=3.9"
+keywords = ["llm", "tokens", "roi", "cost", "claude", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+token-roi = "token_roi:main"
+
+[tool.setuptools]
+py-modules = ["token_roi"]

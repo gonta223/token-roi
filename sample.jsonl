@@ -1,0 +1,6 @@
+# token-roi batch 用サンプル。実運用ではccusage等の実測トークンを入れる
+{"label": "提案書自動生成", "model": "claude-opus-4-8", "input": 500000, "output": 100000, "revenue": 30000}
+{"label": "X記事量産cron", "model": "claude-sonnet-5", "input": 2000000, "output": 400000, "revenue": 0}
+{"label": "個別指導サマリ", "model": "claude-haiku-4-5", "input": 300000, "output": 60000, "revenue": 5000}
+{"label": "無人スカウトloop", "cost": 8000, "revenue": 2000}
+{"label": "SEO内部リンク監査", "model": "claude-sonnet-5", "input": 200000, "output": 200000, "cache_read": 800000, "revenue": 50000}
