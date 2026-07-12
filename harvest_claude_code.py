@@ -172,6 +172,9 @@ def main():
     p.add_argument("--by", choices=["project", "model"], default="project")
     p.add_argument("--dir", action="append", help="追加で走査するディレクトリ")
     p.add_argument("--out", help="台帳JSONLの出力先(未指定は標準出力)")
+    p.add_argument("--allocate-cost", type=float, metavar="円",
+                   help="実請求額(サブスク月額等)を各行にAPI換算コスト比で按分し、"
+                        "cost列(円)として書き込む。API換算値はapi_value_jpy列に残す")
     p.add_argument("--verbose", action="store_true")
     a = p.parse_args()
 
