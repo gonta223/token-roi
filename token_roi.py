@@ -266,7 +266,9 @@ def _row_cost(row: dict, pricing: dict, rate: float):
             int(float(row.get("output", 0) or 0)),
             int(float(row.get("cache_read", 0) or 0)),
             int(float(row.get("cache_write", 0) or 0)),
-            str(row.get("cache_ttl", "5m") or "5m"))
+            str(row.get("cache_ttl", "5m") or "5m"),
+            int(float(row.get("cache_write_5m", 0) or 0)),
+            int(float(row.get("cache_write_1h", 0) or 0)))
         return usd * rate + other
     return other if other else None
 
