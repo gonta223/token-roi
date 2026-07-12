@@ -37,6 +37,9 @@ DEFAULT_PRICING = {
         "claude-sonnet-5":   {"in": 3.0,  "out": 15.0, "note": "Sonnet 5 (通常価格。〜2026-08-31はintro $2/$10)"},
         "claude-sonnet-4-6": {"in": 3.0,  "out": 15.0, "note": "Sonnet 4.6"},
         "claude-haiku-4-5":  {"in": 1.0,  "out": 5.0,  "note": "Haiku 4.5 / 200K context"},
+        "claude-opus-4-6":   {"in": 5.0,  "out": 25.0, "note": "Opus 4.6"},
+        "claude-opus-4-5":   {"in": 5.0,  "out": 25.0, "note": "Opus 4.5 (legacy)"},
+        "claude-sonnet-4-5": {"in": 3.0,  "out": 15.0, "note": "Sonnet 4.5 (legacy)"},
         "gpt-5.2":           {"in": 5.0,  "out": 15.0, "note": "想定値", "unverified": True},
         "gpt-5.2-codex":     {"in": 5.0,  "out": 15.0, "note": "想定値", "unverified": True},
     },
@@ -71,7 +74,10 @@ def model_rates(pricing: dict, model: str) -> dict:
     """モデルの単価(キャッシュ料金は省略時に自動導出)。部分一致も許す。"""
     models = pricing["models"]
     if model not in models:
-        hits = [k for k in models if model.lower() in k.lower()]
+        # 前方一致(日付サフィックス付きID対応: claude-haiku-4-5-20251001等) → 部分一致
+        hits = [k for k in models if model.lower().startswith(k.lower())]
+        if not hits:
+            hits = [k for k in models if model.lower() in k.lower()]
         if len(hits) == 1:
             model = hits[0]
         elif len(hits) > 1:

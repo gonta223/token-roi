@@ -121,6 +121,20 @@ token-roi models
 | `--pricing <path>` | 単価ファイルを指定 |
 | `--version` | バージョン表示 |
 
+## 実測の自動収集（Claude Codeユーザー向け）
+
+トークン量の手入力を省きたい場合、同梱の `harvest_claude_code.py` がローカルのClaude Codeセッションログ（`~/.claude/projects/` 等）を全走査して、実測トークンを台帳JSONLに変換します。読み取り専用・依存ゼロ。
+
+```bash
+python3 harvest_claude_code.py --month 2026-07 --by project --out ledger.jsonl
+python3 token_roi.py batch ledger.jsonl
+```
+
+- `--by model` でモデル別集計、`--since/--until` で期間指定、`--dir` で走査先追加
+- キャッシュwriteは5分/1時間TTL別に実測を拾います（`cache_write_5m` / `cache_write_1h` 列）
+- 出力の `revenue` は0で出るので、売上のある施策だけ手で追記してください
+- ⚠️ 算出されるコストは**API単価換算**です。サブスクプラン利用分は実際の請求額と一致しません（「使った価値」の可視化として読む）
+
 ## テスト
 
 ```bash

@@ -3,18 +3,73 @@
   "_updated": "2026-07-09",
   "usd_jpy_default": 155,
   "models": {
-    "claude-fable-5":    { "in": 10.0, "out": 50.0, "note": "Fable 5 / 1M context" },
-    "claude-opus-4-8":   { "in": 5.0,  "out": 25.0, "note": "Opus 4.8 / 1M context" },
-    "claude-opus-4-7":   { "in": 5.0,  "out": 25.0, "note": "Opus 4.7" },
-    "claude-sonnet-5":   { "in": 3.0,  "out": 15.0, "note": "Sonnet 5 (通常価格。〜2026-08-31はintro $2/$10)" },
-    "claude-sonnet-4-6": { "in": 3.0,  "out": 15.0, "note": "Sonnet 4.6" },
-    "claude-haiku-4-5":  { "in": 1.0,  "out": 5.0,  "note": "Haiku 4.5 / 200K context" },
-    "gpt-5.2":           { "in": 5.0,  "out": 15.0, "note": "想定値", "unverified": true },
-    "gpt-5.2-codex":     { "in": 5.0,  "out": 15.0, "note": "想定値", "unverified": true }
+    "claude-fable-5": {
+      "in": 10.0,
+      "out": 50.0,
+      "note": "Fable 5 / 1M context"
+    },
+    "claude-opus-4-8": {
+      "in": 5.0,
+      "out": 25.0,
+      "note": "Opus 4.8 / 1M context"
+    },
+    "claude-opus-4-7": {
+      "in": 5.0,
+      "out": 25.0,
+      "note": "Opus 4.7"
+    },
+    "claude-sonnet-5": {
+      "in": 3.0,
+      "out": 15.0,
+      "note": "Sonnet 5 (通常価格。〜2026-08-31はintro $2/$10)"
+    },
+    "claude-sonnet-4-6": {
+      "in": 3.0,
+      "out": 15.0,
+      "note": "Sonnet 4.6"
+    },
+    "claude-haiku-4-5": {
+      "in": 1.0,
+      "out": 5.0,
+      "note": "Haiku 4.5 / 200K context"
+    },
+    "gpt-5.2": {
+      "in": 5.0,
+      "out": 15.0,
+      "note": "想定値",
+      "unverified": true
+    },
+    "gpt-5.2-codex": {
+      "in": 5.0,
+      "out": 15.0,
+      "note": "想定値",
+      "unverified": true
+    },
+    "claude-opus-4-6": {
+      "in": 5.0,
+      "out": 25.0,
+      "note": "Opus 4.6"
+    },
+    "claude-opus-4-5": {
+      "in": 5.0,
+      "out": 25.0,
+      "note": "Opus 4.5 (legacy)"
+    },
+    "claude-sonnet-4-5": {
+      "in": 3.0,
+      "out": 15.0,
+      "note": "Sonnet 4.5 (legacy)"
+    }
   },
   "flat_services": {
     "_note": "トークン課金でない従量サービスの単価(USD/回)。roiの--otherに円換算して足せる。",
-    "x-api-read":     { "unit": "URL/read",   "usd": 0.005 },
-    "x-api-post-url": { "unit": "URL付き投稿", "usd": 0.20 }
+    "x-api-read": {
+      "unit": "URL/read",
+      "usd": 0.005
+    },
+    "x-api-post-url": {
+      "unit": "URL付き投稿",
+      "usd": 0.2
+    }
   }
 }
