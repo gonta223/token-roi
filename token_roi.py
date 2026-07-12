@@ -89,11 +89,18 @@ def model_rates(pricing: dict, model: str) -> dict:
 
 def token_cost_usd(pricing: dict, model: str, in_tok: int = 0, out_tok: int = 0,
                    cache_read: int = 0, cache_write: int = 0,
-                   cache_ttl: str = "5m") -> float:
+                   cache_ttl: str = "5m",
+                   cache_write_5m: int = 0, cache_write_1h: int = 0) -> float:
     m = model_rates(pricing, model)
-    write_rate = m["cache_write_1h"] if cache_ttl == "1h" else m["cache_write_5m"]
+    # cache_write(+ttl) は後方互換の別名。TTL別の明示指定と併用可
+    if cache_ttl == "1h":
+        cache_write_1h += cache_write
+    else:
+        cache_write_5m += cache_write
     return (in_tok / 1e6 * m["in"] + out_tok / 1e6 * m["out"]
-            + cache_read / 1e6 * m["cache_read"] + cache_write / 1e6 * write_rate)
+            + cache_read / 1e6 * m["cache_read"]
+            + cache_write_5m / 1e6 * m["cache_write_5m"]
+            + cache_write_1h / 1e6 * m["cache_write_1h"])
 
 
 # ---------- 表示ユーティリティ ----------
