@@ -191,6 +191,28 @@ def main():
     agg, n_files = harvest(iter_log_files(a.dir), since, until, a.verbose)
     rows = rows_from(agg, a.by)
 
+    if a.allocate_cost:
+        # 実請求額をAPI換算コスト比で按分(単価差を反映するためトークン数比ではなくコスト比)
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from token_roi import load_pricing, token_cost_usd
+            pricing, _ = load_pricing()
+            rate = pricing.get("usd_jpy_default", 155)
+            for r in rows:
+                r["api_value_jpy"] = round(token_cost_usd(
+                    pricing, r["model"], r["input"], r["output"], r["cache_read"],
+                    cache_write_5m=r["cache_write_5m"],
+                    cache_write_1h=r["cache_write_1h"]) * rate, 2)
+            total_value = sum(r["api_value_jpy"] for r in rows) or 1
+            for r in rows:
+                r["cost"] = round(a.allocate_cost * r["api_value_jpy"] / total_value, 2)
+                r.pop("model", None)  # cost直指定を優先させる(token-roiはcost優先だが明示)
+            print(f"[allocate] 実請求{a.allocate_cost:,.0f}円をAPI換算比で按分 "
+                  f"(API換算合計={total_value:,.0f}円 → 実効レート約1/{total_value/a.allocate_cost:,.0f})",
+                  file=sys.stderr)
+        except Exception as e:
+            sys.exit(f"[error] 按分に失敗: {e}")
+
     out = open(a.out, "w", encoding="utf-8") if a.out else sys.stdout
     for r in rows:
         out.write(json.dumps(r, ensure_ascii=False) + "\n")
